@@ -1,7 +1,7 @@
 # gti-notes
 personal gates to infinity modding notes. using this repo to dump my notes if i ever want to return to gti in the future/compiling all the resources i've found
 
-was in the middle of figuring out repacking but i don't think i can finish it in time </3
+was in the middle of figuring out repacking farc files for portraits but i don't think i can finish it in time </3
 
 - very important for a lot of files: sir0 file format https://projectpokemon.org/docs/mystery-dungeon-nds/sir0siro-format-r46/
 
