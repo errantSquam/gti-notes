@@ -3,13 +3,16 @@ personal gates to infinity modding notes. using this repo to dump my notes if i 
 
 was in the middle of figuring out repacking but i don't think i can finish it in time </3
 
+- very important for a lot of files: sir0 file format https://projectpokemon.org/docs/mystery-dungeon-nds/sir0siro-format-r46/
+
 ### starter editing
 
 have to use skyeditor to edit actual pokemon selection (it is distributed in some lua scripts and code.bin as well)
+- https://github.com/evandixon/SkyEditor.ROMEditor
 
 moveset has to be edited in fixed_pokemon.bin 
 
-gates starters starts at 08F0, file format is here: https://projectpokemon.org/home/docs/mystery-dungeon-3ds/fixed_pokemonbin-r18/
+gates starters starts at 0x08F0, file format is here: https://projectpokemon.org/home/docs/mystery-dungeon-3ds/fixed_pokemonbin-r18/
 
 IDs here
 - https://mysterydungeonwiki.com/wiki/Gates:List_of_Pok%C3%A9mon_by_ID
@@ -31,7 +34,7 @@ for ducklett and rufflet, i used their post town IDs and then injected their reg
 
 at pokemon_data_info.bin, 
 each entry is: E0 in size
-So to get the pokemon entry, multiply pokemon by ID (see above) x E0
+So to get offset of the pokemon entry, multiply pokemon by hexadecimal ID (see above) x E0
 
 offsets are documented in 
 - https://github.com/Blue587/gti_pokemon_data_randomizer/blob/main/gti_pokemon_data_info_randomizer.py (randomizer)
@@ -55,11 +58,11 @@ Rufflet (C2):
 
 More examples:
 ```
-Ducklett starts at 5F60 until 6040, abilities are 3E 6A
-Town!Ducklett starts at A800, abilities start at A8D8 which is 3E only, so e.g. need to patch in 6A
+Ducklett starts at 0x5F60 until 0x6040, abilities are 3E 6A
+Town!Ducklett starts at 0xA800, abilities start at 0xA8D8 which is 3E only, so e.g. need to patch in 6A
 
-Rufflet starts at 7620 until 7700
-Town!Rufflet starts at A9C0 until AAA0
+Rufflet starts at 0x7620 until 0x7700
+Town!Rufflet starts at 0xA9C0 until 0xAAA0
 ```
 
 ## Portrait Editing
@@ -76,5 +79,11 @@ tutorials for installing legacy .net support:
  - https://stackoverflow.com/questions/74353631/download-net-framework-4-0-targeting-pack
  - https://www.c-sharpcorner.com/article/open-legacy-projects-4-5-framework-in-visual-studio-2022
 
+
+## Miscellaneous Documentation
+
+Also lots of file format documentation on the last page of projectpokemon research thread https://projectpokemon.org/home/forums/topic/35921-pokemon-super-mystery-dungeon-and-pmdgti-research-and-utilities/page/10/
+
+for code.bin, it's like an exe file, might have to generate an ELF somehow to edit (?) but there's also some raw function strings in there. never managed to figure out how to ghidra it https://github.com/NWPlayer123/ctr-elf2
 
 
