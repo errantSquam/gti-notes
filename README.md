@@ -86,4 +86,5 @@ Also lots of file format documentation on the last page of projectpokemon resear
 
 for code.bin, it's like an exe file, might have to generate an ELF somehow to edit (?) but there's also some raw function strings in there. never managed to figure out how to ghidra it https://github.com/NWPlayer123/ctr-elf2
 
+for creating ips patch use lunarips, lightweight https://www.romhacking.net/utilities/240/
 
